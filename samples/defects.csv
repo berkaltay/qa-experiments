@@ -1,0 +1,16 @@
+id,severity,found_stage,found_on
+D-101,blocker,post_release,2026-01-08
+D-102,major,pre_release,2026-01-09
+D-103,minor,pre_release,2026-01-14
+D-104,major,post_release,2026-01-21
+D-105,minor,pre_release,2026-01-28
+D-106,major,pre_release,2026-02-03
+D-107,minor,post_release,2026-02-06
+D-108,major,pre_release,2026-02-12
+D-109,minor,pre_release,2026-02-19
+D-110,blocker,pre_release,2026-02-24
+D-111,minor,pre_release,2026-03-02
+D-112,major,pre_release,2026-03-09
+D-113,minor,post_release,2026-03-13
+D-114,minor,pre_release,2026-03-18
+D-115,major,pre_release,2026-03-25

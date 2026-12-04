@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run the experiment suite
+        run: python -m unittest discover -s tests -t . -v
+      - name: Smoke test the CLIs against the sample data
+        run: |
+          python -m experiments.defect_escape samples/defects.csv
+          python -m experiments.regression_timing samples/runs_before.csv samples/runs_after.csv
+          python -m experiments.flaky_tests samples/results.csv
